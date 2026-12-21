@@ -1,41 +1,33 @@
+state("SB-Win64-Shipping", "unknown") {}
 
 state("SB-Win64-Shipping", "1.5.0")
 {
-    // patch 1.5.0
-    bool isLoading : 0x70C3FE8;
+	bool isLoading : 0x70C3FE8;
 	int gameRequest : 0x070373F8, 0x86C;
 	byte difficultyConfirmed : 0x070373F8, 0x871;
 	float timeScale : 0x6FFEF08, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x6FFEF08, 0x748;
 	float UnpausedTimeSeconds : 0x6FFEF08, 0x74C;
 	int cutsceneFrameNum : 0x070375A0, 0x20, 0x0, 0x100; //@TODO
-	//void *AnimationPlayer : 0x070375A0, 0x20, 0x0, 0x60;
-	//int cutsceneStartFrame : 0x070375A0, 0x20, 0x0, 0x60, 0x470;
-	//int cutsceneDurationFrames : 0x070375A0, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x070375A0, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x070375A0, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.4.1a")
 {
-    // patch 1.4.1a
-    bool isLoading : 0x70BF018;
+	bool isLoading : 0x70BF018;
 	int gameRequest : 0x07032520, 0x86C;
 	byte difficultyConfirmed : 0x07032520, 0x871;
 	float timeScale : 0x6FFB918, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x6FFB918, 0x748;
 	float UnpausedTimeSeconds : 0x6FFB918, 0x74C;
 	int cutsceneFrameNum : 0x07032700, 0x20, 0x0, 0x100;
-	//void *AnimationPlayer : 0x07032700, 0x20, 0x0, 0x60;
-	//int cutsceneStartFrame : 0x07032700, 0x20, 0x0, 0x60, 0x470;
-	//int cutsceneDurationFrames : 0x07032700, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x07032700, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x07032700, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.4.1")
 {
-    // patch 1.4.1
     bool isLoading : 0x70BE018;
 	int gameRequest : 0x07031528, 0x86C;
 	byte difficultyConfirmed : 0x07031528, 0x871;
@@ -43,73 +35,92 @@ state("SB-Win64-Shipping", "1.4.1")
 	float TimeSeconds : 0x06FFA8F8, 0x748;
 	float UnpausedTimeSeconds : 0x06FFA8F8, 0x74C;
 	int cutsceneFrameNum : 0x07031700, 0x20, 0x0, 0x100;
-	//void *AnimationPlayer : 0x07031700, 0x20, 0x0, 0x60;
-	//int cutsceneStartFrame : 0x07031700, 0x20, 0x0, 0x60, 0x470;
-	//int cutsceneDurationFrames : 0x07031700, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x07031700, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x07031700, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.4.0")
 {
-    // patch 1.4.0
-    bool isLoading : 0x70BD3D0;
+	bool isLoading : 0x70BD3D0;
     int gameRequest : 0x07030530, 0x85C;
     byte difficultyConfirmed : 0x07030530, 0x861;
+    float timeScale : 0x06FF98B8, 0x30, 0x268, 0x201C;
+    float TimeSeconds : 0x06FF98B8, 0x748;
+    float UnpausedTimeSeconds : 0x06FF98B8, 0x74C;
+    int cutsceneFrameNum : 0x070306D0, 0x20, 0x0, 0x100;
+    float overrideSubtitleCoolTime : 0x070306D0, 0x20, 0x0, 0x60, 0x648, 0x31C;
+    string256 cutsceneSequence : 0x070306D0, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.3.2")
 {
-    // patch 1.3.2
-    bool isLoading : 0x70BC050;
+	bool isLoading : 0x70BC050;
     int gameRequest : 0x0702F4F0, 0x85C;
     byte difficultyConfirmed : 0x0702F4F0, 0x861;
+    float timeScale : 0x06FF8878, 0x30, 0x268, 0x201C;
+    float TimeSeconds : 0x06FF8878, 0x748;
+    float UnpausedTimeSeconds : 0x06FF8878, 0x74C;
+    int cutsceneFrameNum : 0x0702F690, 0x20, 0x0, 0x100;
+    float overrideSubtitleCoolTime : 0x0702F690, 0x20, 0x0, 0x60, 0x648, 0x31C;
+    string256 cutsceneSequence : 0x0702F690, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.3.1")
 {
-    // patch 1.3.1
-    bool isLoading : 0x71099A8;
+	bool isLoading : 0x71099A8;
     int gameRequest : 0x0707CF38, 0x85C;
     byte difficultyConfirmed : 0x0707CF38, 0x861;
+    float timeScale : 0x070449D8, 0x30, 0x268, 0x201C;
+    float TimeSeconds : 0x070449D8, 0x748;
+    float UnpausedTimeSeconds : 0x070449D8, 0x74C;
+    int cutsceneFrameNum : 0x0707D0D8, 0x20, 0x0, 0x100;
+    float overrideSubtitleCoolTime : 0x0707D0D8, 0x20, 0x0, 0x60, 0x648, 0x31C;
+    string256 cutsceneSequence : 0x0707D0D8, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.3.0")
 {
-    // patch 1.3.0
-    bool isLoading : 0x71049C8;
+	bool isLoading : 0x71049C8;
     int gameRequest : 0x07077F50, 0x85C;
     byte difficultyConfirmed : 0x07077F50, 0x861;
+    float timeScale : 0x0703F9D8, 0x30, 0x268, 0x201C;
+    float TimeSeconds : 0x0703F9D8, 0x748;
+    float UnpausedTimeSeconds : 0x0703F9D8, 0x74C;
+    int cutsceneFrameNum : 0x070780F8, 0x20, 0x0, 0x100;
+    float overrideSubtitleCoolTime : 0x070780F8, 0x20, 0x0, 0x60, 0x648, 0x31C;
+    string256 cutsceneSequence : 0x070780F8, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.2.0")
 {
-    // patch 1.2.0
-    bool isLoading : 0x7103D20;
+	bool isLoading : 0x7103D20;
     int gameRequest : 0x07076EC0, 0x85C;
     byte difficultyConfirmed : 0x07076EC0, 0x861;
+    float timeScale : 0x0703E958, 0x30, 0x268, 0x201C;
+    float TimeSeconds : 0x0703E958, 0x748;
+    float UnpausedTimeSeconds : 0x0703E958, 0x74C;
+    int cutsceneFrameNum : 0x07077078, 0x20, 0x0, 0x100;
+    float overrideSubtitleCoolTime : 0x07077078, 0x20, 0x0, 0x60, 0x648, 0x31C;
+    string256 cutsceneSequence : 0x07077078, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.1.2")
 {
-	// patch 1.1.2
-	bool isLoading : 0x6D9FDF8; // ??? from metera's splitter, it pauses during fadeouts to main menu
+	// bool isLoading : 0x6D9FDF8; // ??? from metera's splitter, it pauses during fadeouts to main menu
+	bool isLoading : 0x7119D28; // r.VolumetricFogDisable, consistent with 1.1.0 and 1.5.0
 	int gameRequest : 0x0708CE40, 0x85C;
 	byte difficultyConfirmed : 0x0708CE40, 0x861;
 	float timeScale : 0x70548C8, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x70548C8, 0x748;
 	float UnpausedTimeSeconds : 0x70548C8, 0x74C;
 	int cutsceneFrameNum : 0x0708CFF8, 0x20, 0x0, 0x100;
-	//void *AnimationPlayer : 0x0708CFF8, 0x20, 0x0, 0x60;
-	//int cutsceneStartFrame : 0x0708CFF8, 0x20, 0x0, 0x60, 0x470;
-	//int cutsceneDurationFrames : 0x0708CFF8, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x0708CFF8, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x0708CFF8, 0x20, 0x0, 0x60, 0x730, 0x0;
 }
 
 state("SB-Win64-Shipping", "1.1.0")
 {
-    bool isLoading : 0x70FD960;
+	bool isLoading : 0x70FD960;
 	int gameRequest : 0x07070DD8, 0x85C;
 	byte difficultyConfirmed : 0x07070DD8, 0x861;
 	float timeScale : 0x07038898, 0x30, 0x268, 0x201C;
@@ -150,10 +161,30 @@ init
 			vars.timeScalePtr = new DeepPointer(0x06FFA8F8, 0x30, 0x268, 0x201C);
 			vars.subtitleCoolTimePtr = new DeepPointer(0x07031700, 0x20, 0x0, 0x60, 0x648, 0x31C);
 			break;
+		case 345063424: // 345063424 - ver 1.4.0
+			version = "1.4.0";
+			vars.timeScalePtr = new DeepPointer(0x06FF98B8, 0x30, 0x268, 0x201C);
+			vars.subtitleCoolTimePtr = new DeepPointer(0x070306D0, 0x20, 0x0, 0x60, 0x648, 0x31C);
+			break;
+		case 325648384: // 325648384 - ver 1.3.2
+			version = "1.3.2";
+			vars.timeScalePtr = new DeepPointer(0x06FF8878, 0x30, 0x268, 0x201C);
+			vars.subtitleCoolTimePtr = new DeepPointer(0x0702F690, 0x20, 0x0, 0x60, 0x648, 0x31C);
+			break;
+		case 334974976: // 334974976 - ver 1.3.1
+			version = "1.3.1";
+			vars.timeScalePtr = new DeepPointer(0x070449D8, 0x30, 0x268, 0x201C);
+			vars.subtitleCoolTimePtr = new DeepPointer(0x0707D0D8, 0x20, 0x0, 0x60, 0x648, 0x31C);
+			break;
+		case 341704704: // 341704704 - ver 1.3.0
+			version = "1.3.0";
+			vars.timeScalePtr = new DeepPointer(0x0703F9D8, 0x30, 0x268, 0x201C);
+			vars.subtitleCoolTimePtr = new DeepPointer(0x070780F8, 0x20, 0x0, 0x60, 0x648, 0x31C);
+			break;
 		case 328835072: // 328835072 - ver 1.2.0
 			version = "1.2.0";
-			vars.timeScalePtr = null;
-			vars.subtitleCoolTimePtr = null;
+			vars.timeScalePtr = new DeepPointer(0x0703E958, 0x30, 0x268, 0x201C);
+			vars.subtitleCoolTimePtr = new DeepPointer(0x07077078, 0x20, 0x0, 0x60, 0x648, 0x31C);
 			break;
 		case 346890240: // 346890240 - ver 1.1.2
 			version = "1.1.2";
