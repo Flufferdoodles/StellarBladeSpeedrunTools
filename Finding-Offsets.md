@@ -1,5 +1,5 @@
 This will hopefully document the process for updating this script for later patches.
-Pointer paths will typically remain the same, what changes with each address is the base address for each object we use to track cutscene state for autosplitting and such.
+Pointer paths will typically remain the same, what changes with each update is the base address for each object we use to track cutscene state for autosplitting and such.
 
 To start you will need Cheat Engine, which you should already have if you've done any work with autosplitters in the past.
 

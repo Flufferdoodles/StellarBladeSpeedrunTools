@@ -1,7 +1,10 @@
-state("SB-Win64-Shipping", "current")
+
+state("SB-Win64-Shipping", "1.5.0")
 {
     // patch 1.5.0
     bool isLoading : 0x70C3FE8;
+	int gameRequest : 0x070373F8, 0x86C;
+	byte difficultyConfirmed : 0x070373F8, 0x871;
 	float timeScale : 0x6FFEF08, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x6FFEF08, 0x748;
 	float UnpausedTimeSeconds : 0x6FFEF08, 0x74C;
@@ -11,13 +14,14 @@ state("SB-Win64-Shipping", "current")
 	//int cutsceneDurationFrames : 0x070375A0, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x070375A0, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x070375A0, 0x20, 0x0, 0x60, 0x730, 0x0;
-	int event_id : 0x70C6BDC; // used for debug, accurate but unused address
 }
 
 state("SB-Win64-Shipping", "1.4.1a")
 {
     // patch 1.4.1a
     bool isLoading : 0x70BF018;
+	int gameRequest : 0x07032520, 0x86C;
+	byte difficultyConfirmed : 0x07032520, 0x871;
 	float timeScale : 0x6FFB918, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x6FFB918, 0x748;
 	float UnpausedTimeSeconds : 0x6FFB918, 0x74C;
@@ -27,13 +31,14 @@ state("SB-Win64-Shipping", "1.4.1a")
 	//int cutsceneDurationFrames : 0x07032700, 0x20, 0x0, 0x60, 0x474;
 	float overrideSubtitleCoolTime : 0x07032700, 0x20, 0x0, 0x60, 0x648, 0x31C;
 	string256 cutsceneSequence : 0x07032700, 0x20, 0x0, 0x60, 0x730, 0x0;
-	int event_id : 0x70C6BDC; // used for debug, accurate but unused address
 }
 
 state("SB-Win64-Shipping", "1.4.1")
 {
     // patch 1.4.1
     bool isLoading : 0x70BE018;
+	int gameRequest : 0x07031528, 0x86C;
+	byte difficultyConfirmed : 0x07031528, 0x871;
 	float timeScale : 0x06FFA8F8, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x06FFA8F8, 0x748;
 	float UnpausedTimeSeconds : 0x06FFA8F8, 0x74C;
@@ -49,41 +54,48 @@ state("SB-Win64-Shipping", "1.4.0")
 {
     // patch 1.4.0
     bool isLoading : 0x70BD3D0;
-    int event_id : 0x70C4B68;
+    int gameRequest : 0x07030530, 0x85C;
+    byte difficultyConfirmed : 0x07030530, 0x861;
 }
 
 state("SB-Win64-Shipping", "1.3.2")
 {
     // patch 1.3.2
     bool isLoading : 0x70BC050;
-    int event_id : 0x70C3B1C;
+    int gameRequest : 0x0702F4F0, 0x85C;
+    byte difficultyConfirmed : 0x0702F4F0, 0x861;
 }
 
 state("SB-Win64-Shipping", "1.3.1")
 {
     // patch 1.3.1
     bool isLoading : 0x71099A8;
-    int event_id : 0x7110898;
+    int gameRequest : 0x0707CF38, 0x85C;
+    byte difficultyConfirmed : 0x0707CF38, 0x861;
 }
 
 state("SB-Win64-Shipping", "1.3.0")
 {
     // patch 1.3.0
     bool isLoading : 0x71049C8;
-    int event_id : 0x710B8B8;
+    int gameRequest : 0x07077F50, 0x85C;
+    byte difficultyConfirmed : 0x07077F50, 0x861;
 }
 
 state("SB-Win64-Shipping", "1.2.0")
 {
     // patch 1.2.0
     bool isLoading : 0x7103D20;
-    int event_id : 0x710B4E4;
+    int gameRequest : 0x07076EC0, 0x85C;
+    byte difficultyConfirmed : 0x07076EC0, 0x861;
 }
 
 state("SB-Win64-Shipping", "1.1.2")
 {
 	// patch 1.1.2
 	bool isLoading : 0x6D9FDF8; // ??? from metera's splitter, it pauses during fadeouts to main menu
+	int gameRequest : 0x0708CE40, 0x85C;
+	byte difficultyConfirmed : 0x0708CE40, 0x861;
 	float timeScale : 0x70548C8, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x70548C8, 0x748;
 	float UnpausedTimeSeconds : 0x70548C8, 0x74C;
@@ -98,6 +110,8 @@ state("SB-Win64-Shipping", "1.1.2")
 state("SB-Win64-Shipping", "1.1.0")
 {
     bool isLoading : 0x70FD960;
+	int gameRequest : 0x07070DD8, 0x85C;
+	byte difficultyConfirmed : 0x07070DD8, 0x861;
 	float timeScale : 0x07038898, 0x30, 0x268, 0x201C;
 	float TimeSeconds : 0x07038898, 0x748;
 	float UnpausedTimeSeconds : 0x07038898, 0x74C;
@@ -111,14 +125,14 @@ state("SB-Win64-Shipping", "1.1.0")
 
 init
 {
+	vars.timeScalePtr = null;
+	vars.subtitleCoolTimePtr = null;
 	//assign version string
 	int moduleMemorySize = modules.First().ModuleMemorySize;
 	switch (moduleMemorySize)
 	{
 		default:
 			version = "unknown";
-			vars.timeScalePtr = null;
-			vars.subtitleCoolTimePtr = null;
 			print("[SBSplitter] Unknown version - ModuleMemorySize: " + moduleMemorySize.ToString());
 			break;
 		case 368717824: // 368717824 - ver 1.5.0
@@ -323,19 +337,6 @@ startup
 	vars.inDialogueMasher = false;
 }
 
-onStart
-{
-    #region Event Splits
-    vars.eventRegistry.Clear();
-    foreach (var evt in vars.Events) {
-		// evt[0] = name, evt[1] = event string, evt[2] = section
-        if (settings[evt[0]] == true) {
-            vars.AddEventToRegistry(evt[0], evt[1], evt[2]);
-        }
-    }
-    #endregion
-}
-
 isLoading
 {
     return current.isLoading;
@@ -416,37 +417,35 @@ split
 	}
 }
 
-// reset
-// {
-// 	if (current.cutsceneSequence != old.cutsceneSequence && current.cutsceneSequence == "MV_Prologue_Main") {
-// 		//reset tracked IGT
-// 		vars.trackedTime = TimeSpan.FromSeconds(3.77); // difference between event_id and new strat for starting splitter
-// 		timer.SetGameTime(vars.trackedTime);
-// 		return true;
-// 	}
-// }
+onStart
+{
+    #region Event Splits
+    vars.eventRegistry.Clear();
+    foreach (var evt in vars.Events) {
+		// evt[0] = name, evt[1] = event string, evt[2] = section
+        if (settings[evt[0]] == true) {
+            vars.AddEventToRegistry(evt[0], evt[1], evt[2]);
+        }
+    }
+    #endregion
+}
+
+reset
+{
+	// NG and NG+ use request 1. Continue/Load use 2, test maps use 3.
+	// OnActionGameMode sets this flag even when Normal stays at its default.
+	return version != "unknown"
+		&& old.gameRequest == 1 && current.gameRequest == 1
+		&& old.difficultyConfirmed == 0 && current.difficultyConfirmed == 1;
+}
 
 start
 {
-	if (settings["debug_spew"]) {
-		return (current.cutsceneSequence != old.cutsceneSequence && current.cutsceneSequence == "Dialogue_POD_ToXion1st");
-	}
-
-	// print("event_id: " + current.event_id.ToString());
-
-	// 47 to 48 -- press continue
-	// 53 to 54 -- new game or new game plus
-	// 49 to 50 -- ng or ng+ on some systems, unsure what the difference is
-	// I wish to scream. These numbers are different between computers and.... something else
-	return ((current.event_id == 54 || current.event_id == 55 || current.event_id == 56 || current.event_id == 50 || current.event_id == 53 || current.event_id== 47) && (old.event_id + 1) == current.event_id);
-
-	// Believed this was exactly 3.77 seconds after "perfect" start, but it was in fact different across hardware
-	// if (current.cutsceneSequence != old.cutsceneSequence && current.cutsceneSequence == "MV_Prologue_Main") {
-	// 	//reset tracked IGT
-	// 	vars.trackedTime = TimeSpan.FromSeconds(3.77); // difference between event_id and new strat for starting splitter
-	// 	timer.SetGameTime(vars.trackedTime);
-	// 	return true;
-	// }
+	// NG and NG+ use request 1. Continue/Load use 2, test maps use 3.
+	// OnActionGameMode sets this flag even when Normal stays at its default.
+	return version != "unknown"
+		&& old.gameRequest == 1 && current.gameRequest == 1
+		&& old.difficultyConfirmed == 0 && current.difficultyConfirmed == 1;
 }
 
 update
